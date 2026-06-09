@@ -37,13 +37,13 @@ Key highlights:
 
 ### Why Pydantic?
 
-| Without Pydantic                      | With Pydantic                            |
-| ------------------------------------- | ---------------------------------------- |
-| Manual `if/else` checks everywhere    | Declarative validation via type hints    |
-| No consistent error format            | Structured `ValidationError` with detail |
-| No serialization built-in             | `model_dump()`, `model_dump_json()`      |
+| Without Pydantic                      | With Pydantic                             |
+| ------------------------------------- | ----------------------------------------- |
+| Manual `if/else` checks everywhere    | Declarative validation via type hints     |
+| No consistent error format            | Structured `ValidationError` with detail  |
+| No serialization built-in             | `model_dump()`, `model_dump_json()`       |
 | Boilerplate for settings loading      | `BaseSettings` loads `.env` automatically |
-| Easy to miss edge cases               | Comprehensive validation out of the box  |
+| Easy to miss edge cases               | Comprehensive validation out of the box   |
 
 ### Prerequisites
 
@@ -74,35 +74,35 @@ print(pydantic.__version__)
 
 > ⚠️ Many tutorials and StackOverflow answers still use v1 syntax. Use this table to translate.
 
-| Feature                | Pydantic v1 (Old)                  | Pydantic v2 (Current)                          |
-| ---------------------- | ---------------------------------- | ---------------------------------------------- |
-| Convert to dict        | `model.dict()`                     | `model.model_dump()`                           |
-| Convert to JSON string | `model.json()`                     | `model.model_dump_json()`                      |
-| Validate from dict     | `Model.parse_obj(data)`            | `Model.model_validate(data)`                   |
-| Validate from JSON     | `Model.parse_raw(json_str)`        | `Model.model_validate_json(json_str)`          |
-| Field validator        | `@validator("field")`              | `@field_validator("field")`                    |
-| Root/model validator    | `@root_validator`                  | `@model_validator(mode='after')`               |
-| Schema generation      | `Model.schema()`                   | `Model.model_json_schema()`                    |
-| Config class           | `class Config:`                    | `model_config = ConfigDict(...)`               |
+| Feature                | Pydantic v1 (Old)                  | Pydantic v2 (Current)                             |
+| ---------------------- | ---------------------------------- | ------------------------------------------------- |
+| Convert to dict        | `model.dict()`                     | `model.model_dump()`                              |
+| Convert to JSON string | `model.json()`                     | `model.model_dump_json()`                         |
+| Validate from dict     | `Model.parse_obj(data)`            | `Model.model_validate(data)`                      |
+| Validate from JSON     | `Model.parse_raw(json_str)`        | `Model.model_validate_json(json_str)`             |
+| Field validator        | `@validator("field")`              | `@field_validator("field")`                       |
+| Root/model validator   | `@root_validator`                  | `@model_validator(mode='after')`                  |
+| Schema generation      | `Model.schema()`                   | `Model.model_json_schema()`                       |
+| Config class           | `class Config:`                    | `model_config = ConfigDict(...)`                  |
 | ORM mode               | `class Config: orm_mode = True`    | `model_config = ConfigDict(from_attributes=True)` |
-| Core engine            | Pure Python                        | Rust-based `pydantic-core` (much faster)       |
+| Core engine            | Pure Python                        | Rust-based `pydantic-core` (much faster)          |
 
 ### Core Concepts Overview
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                     Pydantic v2 Toolkit                     │
-├─────────────────┬───────────────────┬───────────────────────┤
-│  Validation     │  Serialization    │  Configuration        │
-│  ─────────────  │  ──────────────   │  ────────────────     │
-│  BaseModel      │  model_dump()     │  BaseSettings         │
-│  Field()        │  model_dump_json()│  SettingsConfigDict   │
-│  @validate_call │  model_validate() │  .env loading         │
-│  @field_validator│ model_validate_json()│                    │
-│  @model_validator│                  │                       │
-│  @computed_field │                  │                       │
-│  Annotated[...]  │                  │                       │
-└─────────────────┴───────────────────┴───────────────────────┘
+┌─────────────────────────────────────────────────────────────────┐
+│                     Pydantic v2 Toolkit                         │
+├──────────────────┬──────────────────────┬───────────────────────┤
+│  Validation      │  Serialization       │  Configuration        │
+│  ─────────────   │  ──────────────      │  ────────────────     │
+│  BaseModel       │  model_dump()        │  BaseSettings         │
+│  Field()         │  model_dump_json()   │  SettingsConfigDict   │
+│  @validate_call  │  model_validate()    │  .env loading         │
+│  @field_validator│ model_validate_json()│                       │
+│  @model_validator│                      │                       │
+│  @computed_field │                      │                       │
+│  Annotated[...]  │                      │                       │
+└──────────────────┴──────────────────────┴───────────────────────┘
 ```
 
 ### Project Structure
@@ -143,11 +143,11 @@ def add_numbers(a: int, b: int):
 
 ### How It Works
 
-| Component        | Description                                                  |
-| ---------------- | ------------------------------------------------------------ |
+| Component        | Description                                                   |
+| ---------------- | ------------------------------------------------------------- |
 | `@validate_call` | Decorator — intercepts function calls and validates arguments |
 | `a: int`         | Type hint — Pydantic validates and **coerces** input to `int` |
-| Coercion         | `"5"` → `5` (string auto-converted to int)                  |
+| Coercion         | `"5"` → `5` (string auto-converted to int)                    |
 
 ### Type Coercion — Automatic Conversion
 
@@ -220,9 +220,9 @@ add_numbers(3, -5)
 | `NegativeInt`      | `< 0`                     | `-1`, `-100`  | `0`, `5`        |
 | `NonNegativeInt`   | `>= 0`                    | `0`, `5`      | `-1`            |
 | `PositiveFloat`    | `> 0.0`                   | `0.1`, `3.14` | `0.0`, `-1.5`   |
-| `StrictInt`        | Must be exact `int`        | `5`           | `"5"`, `5.0`    |
-| `StrictStr`        | Must be exact `str`        | `"hello"`     | `123`, `True`   |
-| `StrictBool`       | Must be exact `bool`       | `True`        | `1`, `"true"`   |
+| `StrictInt`        | Must be exact `int`       | `5`           | `"5"`, `5.0`    |
+| `StrictStr`        | Must be exact `str`       | `"hello"`     | `123`, `True`   |
+| `StrictBool`       | Must be exact `bool`      | `True`        | `1`, `"true"`   |
 
 > **Key Takeaway:** `@validate_call` validates function arguments using type hints. By default, Pydantic coerces types (e.g., `"5"` → `5`). Use `StrictInt` to disable coercion. Use `PositiveInt` and other constrained types for value-level constraints.
 
@@ -274,14 +274,14 @@ user = User(user_id=1, name="John", age=21, is_active="Hello")
 
 ### Boolean Coercion Rules
 
-| Input Value         | Coerced To | Valid? |
-| ------------------- | ---------- | ------ |
-| `True` / `False`    | `bool`     | ✅     |
-| `"true"` / `"false"` | `bool`   | ✅     |
-| `1` / `0`           | `bool`     | ✅     |
-| `"yes"` / `"no"`    | `bool`     | ✅     |
-| `"Hello"`           | —          | ❌     |
-| `"random string"`   | —          | ❌     |
+| Input Value          | Coerced To | Valid? |
+| -------------------- | ---------- | ------ |
+| `True` / `False`     | `bool`     | ✅     |
+| `"true"` / `"false"` | `bool`     | ✅     |
+| `1` / `0`            | `bool`     | ✅     |
+| `"yes"` / `"no"`     | `bool`     | ✅     |
+| `"Hello"`            | —          | ❌     |
+| `"random string"`    | —          | ❌     |
 
 ### Advanced Types — `List`, `Literal`, `Optional`
 
